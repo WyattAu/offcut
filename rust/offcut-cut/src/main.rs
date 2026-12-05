@@ -119,11 +119,12 @@ async fn sweep(spool: &Path) -> Result<usize, String> {
             Err(e) => CutResult { ok: false, output: None, error: Some(e) },
         };
         let dest = if result.ok { &done } else { &failed };
-        std::fs::write(
-            dest.join(&name),
-            serde_json::to_string_pretty(&result).map_err(|e| e.to_string())?,
-        )
-        .map_err(|e| e.to_string())?;
+        // Atomic replacement (temp + fsync + rename): a crash mid-write
+        // can no longer strand a half-written result that the sweep
+        // would serve as a cut outcome; the error propagates.
+        let result_json = serde_json::to_string_pretty(&result).map_err(|e| e.to_string())?;
+        atomic_write::write_atomic(&dest.join(&name), result_json.as_bytes())
+            .map_err(|e| e.to_string())?;
         let _ = std::fs::remove_file(&claimed);
         processed += 1;
     }

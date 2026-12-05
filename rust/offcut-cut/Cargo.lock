@@ -12,6 +12,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "atomic-write-kit"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9b766d648bfd59545e0407cb65c1f498ef87adaaa5c77c4a3bc8e0213b5ad8cc"
+
+[[package]]
 name = "bitflags"
 version = "2.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -255,6 +261,7 @@ dependencies = [
 name = "offcut-cut"
 version = "0.1.0"
 dependencies = [
+ "atomic-write-kit",
  "futures",
  "serde",
  "serde_json",
