@@ -130,7 +130,21 @@ class VideoUtilsDiarizationTests(unittest.TestCase):
                 )
             ],
         )
+        # Pin the provider to assemblyai (the default is whisper since M2) and
+        # bypass audio extraction: the touched sample.mp4 is empty, so real
+        # ffmpeg/whisper paths would fail before the AAI boundary under test.
+        mock_config = SimpleNamespace(
+            transcription_provider="assemblyai",
+            assembly_ai_api_key="test-key",
+            assembly_ai_http_timeout_seconds=60,
+            transcription_language="",
+        )
         with patch(
+            "src.media.transcription.get_config", return_value=mock_config
+        ), patch(
+            "src.media.transcription._prepare_audio_for_transcription",
+            side_effect=lambda video_path: video_path,
+        ), patch(
             "src.media.transcription._submit_and_wait_for_assemblyai_transcript",
             return_value=transcript,
         ):

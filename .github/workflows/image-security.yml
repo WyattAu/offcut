@@ -40,7 +40,9 @@ jobs:
         run: >-
           docker run --rm
           --volume /var/run/docker.sock:/var/run/docker.sock
+          --volume ${{ github.workspace }}/.trivyignore:/.trivyignore:ro
           aquasec/trivy:0.76.1 image
           --scanners vuln --severity CRITICAL --ignore-unfixed
+          --ignorefile /.trivyignore
           --exit-code 1 --timeout 15m
           supoclip-security:${{ matrix.service }}

@@ -1,0 +1,6 @@
+# CVE-2026-137199 — cross-spawn 7.0.6 command injection. Windows batch-file
+# spawning only; the finding lives in npm's own bundled dependency inside the
+# pinned node:22.23.4-bookworm-slim base image, not in app dependencies, and
+# the deployable images are Linux. Delete this line once the base image's
+# npm bundles cross-spawn >= 7.1.0 (fixed version).
+CVE-2026-137199
