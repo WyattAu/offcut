@@ -43,6 +43,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
       - name: offcut-tokencount (simd-tokenizer pin)
         working-directory: rust/offcut-tokencount
         run: cargo build && echo '{"s":1}' | ./target/debug/offcut-tokencount
