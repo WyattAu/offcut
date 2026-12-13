@@ -6,9 +6,13 @@ on:
   pull_request:
     paths: ["rust/offcut-cut/**", ".github/workflows/offcut-cut.yml"]
 
+permissions:
+  contents: read
+
 jobs:
   worker-acceptance:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable

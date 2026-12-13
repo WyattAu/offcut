@@ -11,9 +11,13 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   backend:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     services:
       postgres:
         image: postgres:15-alpine
@@ -61,6 +65,7 @@ jobs:
 
   frontend:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     env:
       NEXT_PUBLIC_SELF_HOST: "true"
       BACKEND_AUTH_SECRET: supoclip_test_secret
@@ -85,6 +90,7 @@ jobs:
   e2e:
     # Playwright 1.59 does not support ubuntu-latest's Ubuntu 26.04 image.
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     needs:
       - backend
       - frontend

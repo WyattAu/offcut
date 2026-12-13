@@ -1,8 +1,12 @@
 name: mcp-guard
 on: [pull_request]
+permissions:
+  contents: read
+
 jobs:
   scan:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: WyattAu/mcp-sentinel@v0.1.0
